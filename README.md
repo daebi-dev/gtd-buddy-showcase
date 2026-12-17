@@ -66,13 +66,13 @@ flowchart LR
     M --> C
 ```
 
-- **One file per device.** Each device only ever writes its own file, so two devices never overwrite each other. That removes a whole class of conflicts instead of resolving them.
+- **One file per device.** Each device only ever writes its own file, so two devices never overwrite each other. This avoids write conflicts between devices entirely.
 - **Last-write-wins per record**, not per file. Every task, project, context and review carries its own modification timestamp.
 - **Tombstones** mark deletions, so a deleted task does not come back from a device that was offline.
 - **Dependency-aware apply order:** areas and contexts are applied before projects, projects before tasks, so references always resolve.
 - **Fault isolation:** a record that cannot be decoded (for example from a newer app version) is set aside together with everything that depends on it and retried later, instead of breaking the whole sync.
 - **Duplicate merging:** default lists that got different IDs on different devices are merged deterministically, so every device picks the same winner.
-- **Safety first:** before pairing a device and before applying incoming deletions, the app writes a backup. File access uses `NSFileCoordinator`, as iCloud Drive requires.
+- **Backups before risky steps:** before pairing a device and before applying incoming deletions, the app writes a backup. File access uses `NSFileCoordinator`, as iCloud Drive requires.
 
 ### Architecture
 
@@ -109,10 +109,10 @@ flowchart LR
 
 ## Status
 
-Built for my own use and still growing. A public release is something I am considering.
+In daily use on iPhone and Mac and still growing.
 
 ## Contact
 
-Built by **Ebenezer** ([@daebi-dev](https://github.com/daebi-dev)). Questions, ideas or feedback? I would love to hear from you, reach out via my GitHub profile.
+Built by **Ebenezer**, software engineer in Hamburg. The case study on my website explains the app in more detail: [gtd-buddy](https://ebenezer.daebi.workers.dev/projekte/gtd-buddy). For questions or feedback, use the [contact form](https://ebenezer.daebi.workers.dev/#kontakt).
 
 <sub>© Ebenezer. All rights reserved. This repository contains no source code of the app.</sub>
